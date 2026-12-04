@@ -3,21 +3,8 @@ class Vector:
         self.x = x;
         self.y = y;
 
-#calculate the area of a triangle
-def calculateTriangleArea(p1, p2, p3):
-    return abs((p1.x*(p2.y-p3.y) + p2.x*(p3.y-p1.y)+ p3.x*(p1.y-p2.y))/2.0);
-
-#t1, t2, and t3 are the vertices of the triangle. p is the point to check.
-def isPointInTri(p, t1, t2, t3):
-    totalArea = calculateTriangleArea(t1, t2, t3);
-    areaOne = calculateTriangleArea(p, t2, t3);
-    areaTwo = calculateTriangleArea(t1, p, t3);
-    areaThree = calculateTriangleArea(t1, t2, p);
-    
-    if (areaOne + areaTwo + areaThree) == totalArea:
-        return True;
-    else:
-        return False;
+def isPointDownToRight(v1, v2):
+    return v1.x < v2.x and v1.y <= v2.y;
 
 def rotateVector(vector):
     return Vector(-vector.y, vector.x);
@@ -62,27 +49,17 @@ f.close();
 
 squares = 0;
 
-#for tree in forest, get a list of all trees in a triangle extending out to the right distance width and extending down at a 45 degree angle.
-
-#bump the width up to even so our third point is easy to calculate
-if(width % 2 != 0):
-    width += 1;
-
-#first, calculate the three points of the triangle.
-t1 = Vector(1,0);
-t2 = Vector(width + 1, 0);
-t3 = Vector(1, width);
+#for tree in forest, get a list of all trees down and to the right of the starting triangle
 
 for tree in forest:
     
-    #then iterate through all the trees and see if they're inside the triangle
     treesToCheck = []
     for possibleTree in forest:
 
         if possibleTree == tree:
             continue;
         #normalize our possibleTree to have tree as its 0,0
-        if(isPointInTri(subtractVector(possibleTree, tree), t1, t2, t3)):
+        if(isPointDownToRight(tree, possibleTree)):
             treesToCheck.append(possibleTree);
 
     if len(treesToCheck) == 0:
